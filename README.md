@@ -1,70 +1,75 @@
-# Техническое задание «Кинопоиск»
+# React + TypeScript + Vite
 
-<img src="./assets/example.png">
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Описание
+Currently, two official plugins are available:
 
-Необходимо разработать веб-приложение для поиска фильмов, просмотра информации о них и составления персональных списков. Приложение должно использовать [The Movie Database (TMDb) API](https://developer.themoviedb.org/docs/getting-started).
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Разработка
+## React Compiler
 
-Запросы к API могут падать с ошибкой, так как TMDb не работает в 🇷🇺. Используй VPN при разработке или настрой [proxy](https://github.com/search?q=tmdb%20proxy&type=repositories) сервер.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Требования
+## Expanding the ESLint configuration
 
-### Основные страницы:
-1. **Главная страница**
-    - Слайдер с популярными фильмами (использовать [`/movie/popular`](https://developer.themoviedb.org/reference/movie-popular-list))
-    - Каталог фильмов по жанрам (использовать [`/genre/movie/list`](https://developer.themoviedb.org/reference/genre-movie-list) и [`/discover/movie`](https://developer.themoviedb.org/reference/discover-movie))
-    - Поисковая строка (использовать [`/search/multi`](https://developer.themoviedb.org/reference/search-multi))
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-2. **Страница фильма**
-    - Детальная информация о фильме (постер, название, описание, рейтинг, дата выхода, жанры, бюджет и т.д., использовать [`/movie/{movie_id}`](https://developer.themoviedb.org/reference/movie-details))
-    - Актёрский состав (использовать [`/movie/{movie_id}/credits`](https://developer.themoviedb.org/reference/movie-credits))
-    - Похожие фильмы (использовать [`/movie/{movie_id}/similar`](https://developer.themoviedb.org/reference/movie-similar))
-    - Трейлеры (использовать [`/movie/{movie_id}/videos`](https://developer.themoviedb.org/reference/movie-videos))
-    - Рецензии (использовать [`/movie/{movie_id}/reviews`](https://developer.themoviedb.org/reference/movie-reviews))
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
 
-3. **Избранное**
-    - Возможность добавлять/удалять фильмы в избранное (хранить в `localStorage` или через запрос [`/account/{account_id}/favorite`](https://developer.themoviedb.org/reference/account-add-favorite))
-    - Отображение списка избранных фильмов (брать из `localStorage` или через запрос [`/account/{account_id}/favorite/movies`](https://developer.themoviedb.org/reference/account-get-favorites))
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
 
-### Дополнительные функции (по желанию):
-- Регистрация/авторизация (можно mock-реализация)
-- Рейтинг фильмов (возможность ставить оценку)
-- Темная/светлая тема
-- Адаптивность под мобильные устройства
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-## Требования к коду
-- Компонентный подход
-- Чистый, читаемый код с комментариями где необходимо
-- Оптимизация производительности (ленивая загрузка, memoization и т.д.)
-- Обработка ошибок (некорректные запросы, отсутствие данных и т.д.)
+```
 
-#### Будет плюсом
-- Тесты на компоненты
-- Storybook с компонентами и документациями
-- Генерация API из [Swagger](https://developer.themoviedb.org/openapi)
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-## Дизайн
-Можно использовать:
-- Готовые UI-библиотеки (Material UI, Ant Design, Chakra UI, Radix, shadcn и т.д.)
-- Собственный дизайн
-- [Макеты Figma](https://www.figma.com/design/gkYEuqWksFVKKK6pyT6cj8/%F0%9F%8E%A5-%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%C2%AB%D0%9A%D0%B8%D0%BD%D0%BE%D0%BF%D0%BE%D0%B8%D1%81%D0%BA%C2%BB)
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
 
-## Что оценивается
-1. Полнота реализации основных функций
-2. Качество кода и архитектура приложения
-3. UX/UI (интуитивность, отзывчивость интерфейса)
-4. Производительность
-5. Дополнительные функции (если реализованы)
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 
-## Сроки выполнения
-Ожидается, что задание займет 1-2 недели
-
-## Как сдавать
-1. Исходный код на GitHub/GitLab (желательно с README)
-2. Деплой на любом хостинге (Vercel, Netlify, GitHub Pages и т.д.)
-3. Инструкция по запуску
-
-
+```
