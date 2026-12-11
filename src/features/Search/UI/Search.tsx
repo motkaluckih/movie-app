@@ -2,7 +2,7 @@ import { IconSearch } from "../../../shared/icons/IconSearch"
 
 export const Search = () => {
     return(
-        <div className="relative flex items-center w-[77px] h-6">
+        <div className="relative flex items-center w-20 h-6">
             <button
                 type="button"
                 aria-label="Найти"
