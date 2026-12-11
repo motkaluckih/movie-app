@@ -46,6 +46,10 @@
   --font-main: "Proxima Nova", sans-serif;
 }
 
+html {
+  font-size: 16px;
+}
+
 /* Global styles */
 :root {
   font-family: var(--font-main);
