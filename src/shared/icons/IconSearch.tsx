@@ -1,7 +1,7 @@
 export const IconSearch = () => {
     return(
         <svg
-            className="w-4 h-4 text-white/50 absolute left-3 pointer-events-none"
+            className="w-6 h-6 text-white/50 pointer-events-none"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"

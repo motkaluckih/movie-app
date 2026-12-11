@@ -5,7 +5,7 @@ export const Notifications = () => {
           <button
             type="button"
             aria-label="Уведомления"
-            className="p-2 text-white/75 hover:text-white transition-colors"
+            className="p-2 text-white/50 hover:text-white transition-colors"
           >
                 <IconBell />
           </button>

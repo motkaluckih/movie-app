@@ -6,14 +6,14 @@ export const Search = () => {
             <button
                 type="button"
                 aria-label="Найти"
-                className="absolute left-0 flex items-center justify-center text-white/60 hover:text-white transition-colors"
+                className="absolute left-0 flex items-center w-6 h-6 justify-center text-white/50 hover:text-white transition-colors"
             >
                 <IconSearch />
             </button>
             <input
                 type="text"
                 placeholder="Поиск"
-                className="w-full h-full pl-8 pr-0 bg-transparent text-sm text-white placeholder-white/60 outline-none"
+                className="w-full h-full pl-8 pr-0 bg-transparent placeholder-white/50 outline-none text-white transition-colors text-base"
             />
         </div>
     )

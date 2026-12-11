@@ -5,7 +5,7 @@ export const Logaut = () => {
         <button
             type="button"
             aria-label="Профиль"
-            className="w-9 h-9 rounded-lg border border-white/20 hover:border-white/50 flex items-center justify-center text-white/85 hover:text-white transition-colors"
+            className="w-13 h-13 rounded-lg border border-white/50 hover:border-white/50 flex items-center justify-center text-white/50 hover:text-white transition-colors"
             >
             <IconUser />
         </button>
