@@ -6,8 +6,8 @@ import { Navigation } from "./Navigation";
 
 export const Header = () => {
   return (
-    <header className="w-full  text-white border-b border-white/5">
-      <div className="max-w-350 mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-4">
+    <header className="w-full  text-white">
+      <div className="max-w-350 mx-auto py-7 flex items-center justify-between gap-4 border-b border-white/50">
         
         <div className="flex items-center gap-8 lg:gap-15">
             <Logo />
