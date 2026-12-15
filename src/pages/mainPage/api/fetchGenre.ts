@@ -1,4 +1,6 @@
-export async function fetchGenreList(){
+import { genresListSchema, type genresListType } from "../model/GenreType"
+
+export async function fetchGenreList():Promise<genresListType>{
    return await fetch(`https://api.themoviedb.org/3/genre/movie/list`,
     {
       headers: {
@@ -8,5 +10,7 @@ export async function fetchGenreList(){
     }
    )
    .then((response) => response.json())
-//    .then((data)=> data)
+   .then((data)=> genresListSchema.parse(data))
 }
+
+

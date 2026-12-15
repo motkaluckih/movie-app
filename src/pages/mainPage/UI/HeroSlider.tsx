@@ -15,7 +15,7 @@ export const HeroSlider = () => {
         queryKey: ["/movie/popular"]
     })
 
-    console.log(data?.results)
+
   return (
     <section className="w-full py-8 md:py-22 overflow-hidden text-white">
       <div className="max-w-350 mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
@@ -37,11 +37,9 @@ export const HeroSlider = () => {
           </button>
         </div>
 
-        {/* lg:max-w-199 = 796px — ширина блока со слайдером в макете */}
         <div className="relative w-full lg:flex-1 lg:max-w-199 min-w-0">
             {data?.results && (
                 <>
-                {/* Первая стрелка (без разворота, text-white/50) */}
                 <button
                     type="button"
                     aria-label="Предыдущий слайд"
