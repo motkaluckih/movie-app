@@ -52,6 +52,7 @@ export const HeroSlider = () => {
                     modules={[Navigation]}
                     slidesPerView={3}
                     spaceBetween={0}
+                    loop
                     watchSlidesProgress
                     navigation={{
                         prevEl: ".hero-swiper-prev",
