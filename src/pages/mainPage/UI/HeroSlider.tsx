@@ -5,7 +5,6 @@ import { fetchPopularMovies } from "../api/fetchPopularMovies";
 import 'swiper/css';
 import { IconArray } from "../../../shared/icons/IconArray";
 
-// "2026-12-15" -> "15 декабря"
 const formatDate = (iso: string) =>
     new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "UTC" });
 
