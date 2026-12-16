@@ -18,7 +18,7 @@ export const SliderMove = ({ data, itemId, title }: SliderMoveProps) => {
 
     return (
         <section className="w-full py-8 md:py-10 overflow-hidden text-white">
-            <div className="max-w-350 mx-auto px-4 sm:px-6">
+            <div className="max-w-350 mx-auto px-3 xl:px-4 2xl:px-0">
                 
                 {title && (
                     <h2 className="text-xl font-bold text-white text-center md:text-left mb-5">
