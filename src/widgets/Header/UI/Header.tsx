@@ -1,7 +1,7 @@
-import { Logaut } from "../../../features/Logaut/UI/Logaut";
-import { Notifications } from "../../../features/Notifications/UI/Notifications";
-import { Search } from "../../../features/Search/UI/Search";
-import { Logo } from "../../../shared/UI/Logo/Logo";
+import { Logaut } from "../../../features/Logaut";
+import { Notifications } from "../../../features/Notifications";
+import { Search } from "../../../features/Search";
+import { Logo } from "../../../shared/UI/Logo";
 import { Navigation } from "./Navigation";
 
 export const Header = () => {

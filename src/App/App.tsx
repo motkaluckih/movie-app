@@ -1,5 +1,5 @@
-import { MainPage } from "../pages/mainPage/UI/MainPage"
-import { Header } from "../widgets/Header/UI/Header"
+import { MainPage } from "../pages/mainPage"
+import { Header } from "../widgets/Header"
 
 function App() {
 
