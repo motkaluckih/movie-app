@@ -18,7 +18,7 @@ export const HeroSlider = () => {
 
   return (
     <section className="w-full py-8 md:py-22 overflow-hidden text-white">
-      <div className="max-w-350 mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
+      <div className="max-w-350 mx-auto  px-3 xl:px-4 2xl:px-0 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
         
         <div className="w-full lg:max-w-110 flex flex-col items-start shrink-0">
           <h1 className="text-3xl sm:text-5xl lg:text-10.5 font-extrabold leading-tight text-white mb-5">
