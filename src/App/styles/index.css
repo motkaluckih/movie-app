@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* Fonts */
+@font-face {
+  font-family: "Proxima Nova";
+  src: url("../../shared/fonts/ProximaNova-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Proxima Nova";
+  src: url("../../shared/fonts/ProximaNova-Semibold.woff") format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Proxima Nova";
+  src: url("../../shared/fonts/ProximaNova-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Proxima Nova";
+  src: url("../../shared/fonts/ProximaNova-Extrabld.woff") format("woff");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Theme */
+@theme {
+  /* Colors */
+  --color-dark: #141025;
+  --color-primary: #ed0a32;
+  --color-white: #ffffff;
+  --color-gray: #cfd0d9;
+  --color-gray-light: #d9d9d9;
+  --color-purple: #1a0335;
+
+  /* Typography */
+  --font-main: "Proxima Nova", sans-serif;
+}
+
+html {
+  font-size: 16px;
+}
+
+/* Global styles */
+:root {
+  font-family: var(--font-main);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-dark);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
