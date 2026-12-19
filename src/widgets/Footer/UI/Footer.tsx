@@ -1,48 +1,48 @@
-import { IconFacebook } from "../../../shared/icons/IconFacebook";
-import { IconInstagram } from "../../../shared/icons/IconInstagram";
-import { IconMail } from "../../../shared/icons/IconMail";
-import { IconPhone } from "../../../shared/icons/IconPhone";
-import { IconVk } from "../../../shared/icons/IconVk";
-import { Logo } from "../../../shared/UI/Logo";
+import { IconFacebook } from "@/shared/icons/IconFacebook";
+import { IconInstagram } from "@/shared/icons/IconInstagram";
+import { IconMail } from "@/shared/icons/IconMail";
+import { IconPhone } from "@/shared/icons/IconPhone";
+import { IconVk } from "@/shared/icons/IconVk";
+import { Logo } from "@/shared/UI/Logo";
 import { FooterMenu } from "./FooterMenu";
 
 const menuLinks = [
-  { label: 'Фильмы', href: '/' },
-  { label: 'Сериалы', href: '/' },
-  { label: 'Подборки', href: '/' },
+  { label: "Фильмы", href: "/" },
+  { label: "Сериалы", href: "/" },
+  { label: "Подборки", href: "/" },
 ];
 
 const subscriptionLinks = [
-  { label: 'Тарифные планы', href: '/' },
-  { label: 'Акции', href: '/' },
-  { label: 'Подарки и бонусы', href: '/' },
+  { label: "Тарифные планы", href: "/" },
+  { label: "Акции", href: "/" },
+  { label: "Подарки и бонусы", href: "/" },
 ];
 
 const moviesLinks = [
-  { label: 'Все фильмы', href: '/' },
-  { label: 'Жанры', href: '/' },
-  { label: 'Драмы', href: '/' },
-  { label: 'Комедии', href: '/' },
-  { label: 'Фэнтези', href: '/' },
+  { label: "Все фильмы", href: "/" },
+  { label: "Жанры", href: "/" },
+  { label: "Драмы", href: "/" },
+  { label: "Комедии", href: "/" },
+  { label: "Фэнтези", href: "/" },
 ];
 
 const cooperationLinks = [
-  { label: 'Размещение рекламы', href: '/' },
-  { label: 'Партнерам', href: '/' },
-  { label: 'Партнерская программа', href: '/' },
-  { label: 'Пользовательское соглашение', href: '/' },
-  { label: 'Политика конфиденциальности', href: '/' },
+  { label: "Размещение рекламы", href: "/" },
+  { label: "Партнерам", href: "/" },
+  { label: "Партнерская программа", href: "/" },
+  { label: "Пользовательское соглашение", href: "/" },
+  { label: "Политика конфиденциальности", href: "/" },
 ];
 
 const contacts = [
-  { label: '8 930 800 50 60', href: 'tel:89308005060', Icon: IconPhone },
-  { label: 'support@kinodom.ru', href: 'mailto:support@kinodom.ru', Icon: IconMail },
+  { label: "8 930 800 50 60", href: "tel:89308005060", Icon: IconPhone },
+  { label: "support@kinodom.ru", href: "mailto:support@kinodom.ru", Icon: IconMail },
 ];
 
 const socials = [
-  { name: 'Facebook', href: '/', Icon: IconFacebook },
-  { name: 'VK', href: '/', Icon: IconVk },
-  { name: 'Instagram', href: '/', Icon: IconInstagram },
+  { name: "Facebook", href: "/", Icon: IconFacebook },
+  { name: "VK", href: "/", Icon: IconVk },
+  { name: "Instagram", href: "/", Icon: IconInstagram },
 ];
 
 export const Footer = () => {
@@ -76,9 +76,7 @@ export const Footer = () => {
 
           <div className="flex flex-col gap-5 md:gap-7 lg:gap-8.75 lg:justify-self-end">
             <div>
-              <h3 className="font-semibold text-white mb-4">
-                Техническая поддержка
-              </h3>
+              <h3 className="font-semibold text-white mb-4">Техническая поддержка</h3>
               <ul className="space-y-2.5 text-white/50">
                 {contacts.map(({ label, href, Icon }) => (
                   <li key={label}>
@@ -95,9 +93,7 @@ export const Footer = () => {
             </div>
 
             <div>
-              <h3 className="font-semibold text-white mb-4">
-                Подписывайтесь на нас
-              </h3>
+              <h3 className="font-semibold text-white mb-4">Подписывайтесь на нас</h3>
               <div className="flex items-center gap-4">
                 {socials.map(({ name, href, Icon }) => (
                   <a

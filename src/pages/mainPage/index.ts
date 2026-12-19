@@ -1,1 +1,1 @@
-export { MainPage } from './UI/MainPage';
+export { MainPage } from "./UI/MainPage";
