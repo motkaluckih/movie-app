@@ -1,13 +1,10 @@
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { fetchGenreList } from "../api/fetchGenre";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { SliderMove } from "@/widgets/SliderMove";
-import { fetchMoveId, GenreMoviesSchema } from "@/entities/MovieItem";
+import { discoverMovie, useGenreMovieList } from "@/shared/api/generated/default/default";
 
 export const ListMove = () => {
-  const { data: genreList } = useQuery({
-    queryFn: fetchGenreList,
-    queryKey: ["genre/movie/list"],
-  });
+  const { data: genreResponse } = useGenreMovieList({ language: "ru-RU" });
+  const genreList = genreResponse?.data.genres ?? [];
 
   const { data: genreListItem, fetchNextPage } = useInfiniteQuery({
     queryKey: ["discover/movie"],
@@ -15,13 +12,18 @@ export const ListMove = () => {
 
     queryFn: ({ pageParam }) => {
       return Promise.all(
-        genreList!.genres.slice(pageParam, pageParam + 6).map(async (genre) => {
+        genreList.slice(pageParam, pageParam + 6).map(async (genre) => {
+          const moviesResponse = await discoverMovie({
+            language: "ru-RU",
+            with_genres: String(genre.id),
+          });
+
           const item = {
             ...genre,
-            movies: await fetchMoveId(genre.id),
+            movies: moviesResponse.data,
           };
 
-          return GenreMoviesSchema.parse(item);
+          return item;
         }),
       );
     },
@@ -29,10 +31,10 @@ export const ListMove = () => {
     getNextPageParam: (_lastPage, allPages) => {
       const nextPage = allPages.length * 6;
 
-      return nextPage < (genreList?.genres.length ?? 0) ? nextPage : undefined;
+      return nextPage < genreList.length ? nextPage : undefined;
     },
 
-    enabled: !!genreList,
+    enabled: genreList.length > 0,
   });
 
   const genres = genreListItem?.pages.flat() ?? [];

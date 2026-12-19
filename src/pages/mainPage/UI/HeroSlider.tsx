@@ -1,18 +1,15 @@
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { useQuery } from "@tanstack/react-query";
-import { fetchPopularMovies } from "../api/fetchPopularMovies";
+
 import "swiper/css";
 import { IconArray } from "@/shared/icons/IconArray";
+import { useMoviePopularList } from "@/shared/api/generated/default/default";
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "UTC" });
 
 export const HeroSlider = () => {
-  const { data } = useQuery({
-    queryFn: fetchPopularMovies,
-    queryKey: ["/movie/popular"],
-  });
+  const { data } = useMoviePopularList();
 
   return (
     <section className="w-full py-8 md:py-22 overflow-hidden text-white">
@@ -36,7 +33,7 @@ export const HeroSlider = () => {
         </div>
 
         <div className="relative w-full lg:flex-1 lg:max-w-199 min-w-0">
-          {data?.results && (
+          {data?.data?.results && (
             <>
               <button
                 type="button"
@@ -58,7 +55,7 @@ export const HeroSlider = () => {
                 }}
                 className="w-full"
               >
-                {data.results.map((item) => (
+                {data.data.results.map((item) => (
                   <SwiperSlide
                     key={item.id}
                     className="z-10 [&.swiper-slide-active]:z-30 [&.swiper-slide-next]:z-20
