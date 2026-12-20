@@ -1,0 +1,11 @@
+pre-commit:
+  commands:
+    lint:
+      glob: "*.{js,jsx,ts,tsx}"
+      run: npx oxlint --ignore-path .oxlintignore {staged_files}
+    format:
+      glob: "*.{js,jsx,ts,tsx,json,css}"
+      run: npx oxfmt --ignore-path .oxfmtignore {staged_files}
+      stage_fixed: true
+    fsd:
+      run: npx steiger ./src

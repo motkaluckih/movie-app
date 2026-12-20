@@ -1,0 +1,10 @@
+export { Logo } from "./Logo/Logo";
+export { IconArray } from "./icons/IconArray";
+export { IconBell } from "./icons/IconBell";
+export { IconFacebook } from "./icons/IconFacebook";
+export { IconInstagram } from "./icons/IconInstagram";
+export { IconMail } from "./icons/IconMail";
+export { IconPhone } from "./icons/IconPhone";
+export { IconSearch } from "./icons/IconSearch";
+export { IconUser } from "./icons/IconUser";
+export { IconVk } from "./icons/IconVk";
