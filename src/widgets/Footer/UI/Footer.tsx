@@ -1,9 +1,4 @@
-import { IconFacebook } from "@/shared/icons/IconFacebook";
-import { IconInstagram } from "@/shared/icons/IconInstagram";
-import { IconMail } from "@/shared/icons/IconMail";
-import { IconPhone } from "@/shared/icons/IconPhone";
-import { IconVk } from "@/shared/icons/IconVk";
-import { Logo } from "@/shared/UI/Logo";
+import { IconFacebook, IconInstagram, IconMail, IconPhone, IconVk, Logo } from "@/shared/ui";
 import { FooterMenu } from "./FooterMenu";
 
 const menuLinks = [

@@ -292,7 +292,7 @@ import type {
   WatchProvidersAvailableRegionsParams,
   WatchProvidersMovieList200,
   WatchProvidersMovieListParams
-} from '../../model';
+} from '../../models';
 
 import { customInstance } from '../../custom-instance';
 

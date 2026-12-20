@@ -1,1 +1,1 @@
-export { MovieItem } from "./UI/MovieItem";
+export { MovieItem } from "./ui/MovieItem";

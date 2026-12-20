@@ -1,9 +1,8 @@
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-
 import "swiper/css";
-import { IconArray } from "@/shared/icons/IconArray";
-import { useMoviePopularList } from "@/shared/api/generated/default/default";
+import { IconArray } from "@/shared/ui";
+import { useMoviePopularList } from "@/shared/api";
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "UTC" });

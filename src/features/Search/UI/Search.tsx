@@ -1,4 +1,4 @@
-import { IconSearch } from "@/shared/icons/IconSearch";
+import { IconSearch } from "@/shared/ui";
 
 export const Search = () => {
   return (

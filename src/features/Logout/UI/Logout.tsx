@@ -1,4 +1,4 @@
-import { IconUser } from "@/shared/icons/IconUser";
+import { IconUser } from "@/shared/ui";
 
 export const Logout = () => {
   return (

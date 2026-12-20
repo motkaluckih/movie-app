@@ -8,7 +8,7 @@ export default defineConfig({
     output: {
       mode: "tags-split",
       target: "src/shared/api/generated",
-      schemas: "src/shared/api/model",
+      schemas: "src/shared/api/models",
       client: "react-query",
       httpClient: "fetch",
       override: {

@@ -23,6 +23,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@feature-sliced/steiger-plugin": "^0.9.0",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -31,6 +32,7 @@
     "orval": "^7.13.2",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
+    "steiger": "^0.6.0",
     "typescript": "~6.0.3",
     "vite": "^8.4.0"
   }

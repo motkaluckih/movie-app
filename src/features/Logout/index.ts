@@ -1,1 +1,1 @@
-export { Logout } from "./UI/Logout";
+export { Logout } from "./ui/Logout";

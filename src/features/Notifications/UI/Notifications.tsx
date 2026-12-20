@@ -1,4 +1,4 @@
-import { IconBell } from "@/shared/icons/IconBell";
+import { IconBell } from "@/shared/ui";
 
 export const Notifications = () => {
   return (

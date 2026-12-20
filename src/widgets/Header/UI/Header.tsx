@@ -1,7 +1,7 @@
 import { Logout } from "@/features/Logout";
 import { Notifications } from "@/features/Notifications";
 import { Search } from "@/features/Search";
-import { Logo } from "@/shared/UI/Logo";
+import { Logo } from "@/shared/ui";
 import { Navigation } from "./Navigation";
 
 export const Header = () => {

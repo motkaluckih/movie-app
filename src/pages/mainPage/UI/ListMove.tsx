@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { SliderMove } from "@/widgets/SliderMove";
-import { discoverMovie, useGenreMovieList } from "@/shared/api/generated/default/default";
+import { discoverMovie, useGenreMovieList } from "@/shared/api";
 
 export const ListMove = () => {
   const { data: genreResponse } = useGenreMovieList({ language: "ru-RU" });

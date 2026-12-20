@@ -1,2 +1,2 @@
-export { Header } from "./UI/Header";
-export { Navigation } from "./UI/Navigation";
+export { Header } from "./ui/Header";
+export { Navigation } from "./ui/Navigation";

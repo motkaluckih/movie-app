@@ -1,1 +1,1 @@
-export { SliderMove } from "./UI/SliderMove";
+export { SliderMove } from "./ui/SliderMove";
