@@ -1,10 +1,18 @@
-import placeholderMovie from "@/shared/assets/placeholder-movie.webp";
+import { DiscoverMovie200ResultsItem, TvSeriesPopularList200ResultsItem } from "@/shared/api";
+import placeholderMovie from "@/shared/ui/assets/placeholder-movie.webp";
+import { Link } from "react-router";
 
-export const MovieItem = ({ item }) => {
+type MediaItem = DiscoverMovie200ResultsItem & TvSeriesPopularList200ResultsItem;
+
+type MovieItemProps = {
+  item: MediaItem;
+};
+
+export const MovieItem = ({ item }: MovieItemProps) => {
   const isMovie = Boolean(item.title || item.release_date);
-
+  // console.log(item)
   return (
-    <div className="w-full">
+    <Link to={`/movie/${item.id}`} className="w-full">
       <div className="relative aspect-335/225 rounded-lg overflow-hidden border border-white/20 transition-colors group-hover:border-white">
         <img
           src={
@@ -30,6 +38,6 @@ export const MovieItem = ({ item }) => {
 
         <h3 className="text-xl font-semibold text-white truncate">{item.title || item.name}</h3>
       </div>
-    </div>
+    </Link>
   );
 };

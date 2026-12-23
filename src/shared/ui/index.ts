@@ -8,3 +8,5 @@ export { IconPhone } from "./icons/IconPhone";
 export { IconSearch } from "./icons/IconSearch";
 export { IconUser } from "./icons/IconUser";
 export { IconVk } from "./icons/IconVk";
+export { IconFilePlus } from "./icons/IconFilePlus";
+export { IconHeart } from "./icons/IconHeart";

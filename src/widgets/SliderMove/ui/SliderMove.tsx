@@ -18,13 +18,14 @@ type SliderMoveProps = {
 export const SliderMove = ({ data, itemId, title }: SliderMoveProps) => {
   const prevClass = `slider-prev-${itemId}`;
   const nextClass = `slider-next-${itemId}`;
-  console.log(data.movies.results);
+
   return (
     <section className="w-full py-8 md:py-10 overflow-hidden text-white">
       <div className="max-w-350 mx-auto px-3 xl:px-4 2xl:px-0">
         {title && (
           <h2 className="text-xl font-bold text-white text-center md:text-left mb-5">{title}</h2>
         )}
+
         {data.movies.results && (
           <div className="relative w-full">
             {data.movies.results.length > 4 && (
