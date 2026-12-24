@@ -43,7 +43,7 @@ const socials = [
 export const Footer = () => {
   return (
     <footer className="w-full text-white border-t border-gray-light py-8 md:py-10 lg:py-12.5">
-      <div className="max-w-350 mx-auto px-3 xl:px-4 2xl:px-0">
+      <div className="max-w-350 mx-auto px-3 xl:px-0 2xl:px-0">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-5 md:gap-y-7 lg:gap-y-8.75 pb-8 lg:pb-12">
           <div>
             <Logo />

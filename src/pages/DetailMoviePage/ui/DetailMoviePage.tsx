@@ -2,8 +2,12 @@ import { useMovieCredits, useMovieDetails, useMovieReviews } from "@/shared/api"
 import { IconFilePlus, IconHeart } from "@/shared/ui";
 import { useParams } from "react-router";
 import placeholderMovie from "@/shared/ui/assets/placeholder-movie.webp";
+import { useState } from "react";
+import { WatchTrailer } from "@/features/WatchTrailer";
 
 export const DetailMoviePage = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
   const { id } = useParams();
 
   const { data } = useMovieDetails(Number(id));
@@ -39,6 +43,10 @@ export const DetailMoviePage = () => {
     ? `https://image.tmdb.org/t/p/w500${movie.poster_path ?? movie.backdrop_path}`
     : placeholderMovie;
 
+  const handleOpenModal = () => {
+    setIsOpen(true);
+  };
+
   console.log(reviews);
   return (
     <>
@@ -51,12 +59,12 @@ export const DetailMoviePage = () => {
         <div className="absolute inset-0 from-dark via-dark/60 to-transparent" />
         <div className="absolute inset-0 from-dark/90 via-dark/40 to-transparent" />
 
-        <div className="relative z-10 w-full max-w-350 mx-auto px-3 xl:px-4 2xl:px-0 pb-33.75">
+        <div className="relative z-10 w-full max-w-350 mx-auto px-4 sm:px-6 lg:px-8 xl:px-0 pb-33.75">
           <div className="flex items-start gap-2">
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold leading-none tracking-wide text-white">
               {movie?.title || "Загрузка..."}
             </h1>
-            <span className="text-base font-semibold leading-none text-white/80">{ageRating}</span>
+            <span className="text-base font-semibold leading-none text-white/50">{ageRating}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-base text-white/50 mt-4">
@@ -73,12 +81,14 @@ export const DetailMoviePage = () => {
             <button
               type="button"
               className="px-6 py-4 bg-primary hover:bg-primary/90 text-white text-base font-semibold rounded-lg transition-colors"
+              onClick={handleOpenModal}
             >
               Смотреть фильм
             </button>
             <button
               type="button"
               className="px-6 py-4 border border-white hover:bg-white/10 text-white text-base font-semibold rounded-[10px] transition-colors"
+              onClick={handleOpenModal}
             >
               Трейлер
             </button>
@@ -101,7 +111,7 @@ export const DetailMoviePage = () => {
       </section>
 
       <section className="pt-21.25 pb-10 text-white">
-        <div className="max-w-350 mx-auto px-3 xl:px-4 2xl:px-0">
+        <div className="max-w-350 mx-auto px-4 sm:px-6 lg:px-8 xl:px-0">
           <h2 className="text-4xl font-bold mb-15">О фильме</h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
@@ -152,6 +162,8 @@ export const DetailMoviePage = () => {
           </div>
         </div>
       </section>
+
+      {isOpen && <WatchTrailer isOpen={isOpen} setIsOpen={setIsOpen} id={Number(id)} />}
     </>
   );
 };
