@@ -10,3 +10,6 @@ export { IconUser } from "./icons/IconUser";
 export { IconVk } from "./icons/IconVk";
 export { IconFilePlus } from "./icons/IconFilePlus";
 export { IconHeart } from "./icons/IconHeart";
+export { IconMessage } from "./icons/IconMessage";
+export { IconThumbsUp } from "./icons/IconThumbsUp";
+export { IconThumbsDown } from "./icons/IconThumbsDown";

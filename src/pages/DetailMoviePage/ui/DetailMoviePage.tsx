@@ -4,6 +4,7 @@ import { useParams } from "react-router";
 import placeholderMovie from "@/shared/ui/assets/placeholder-movie.webp";
 import { useState } from "react";
 import { WatchTrailer } from "@/features/WatchTrailer";
+import { MovieReviewsList } from "./MovieReviewsList";
 
 export const DetailMoviePage = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -116,9 +117,11 @@ export const DetailMoviePage = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             <div>
-              <p className="text-base text-white/50 leading-relaxed">
+              <p className="text-base text-white/50 leading-relaxed mb-10 md:mb-12.5 lg:mb-20">
                 {movie?.overview || "Описание отсутствует."}
               </p>
+
+              <MovieReviewsList list={reviews} />
             </div>
 
             <div className="w-full lg:w-114.5 lg:ml-[9%] space-y-3 text-base">
