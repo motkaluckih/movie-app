@@ -1,10 +1,11 @@
-import { useMovieCredits, useMovieDetails, useMovieReviews } from "@/shared/api";
+import { useMovieCredits, useMovieDetails, useMovieSimilar } from "@/shared/api";
 import { IconFilePlus, IconHeart } from "@/shared/ui";
 import { useParams } from "react-router";
 import placeholderMovie from "@/shared/ui/assets/placeholder-movie.webp";
 import { useState } from "react";
 import { WatchTrailer } from "@/features/WatchTrailer";
 import { MovieReviewsList } from "./MovieReviewsList";
+import { SliderMove } from "@/widgets/SliderMove";
 
 export const DetailMoviePage = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,8 +18,7 @@ export const DetailMoviePage = () => {
   const { data: creditsRes } = useMovieCredits(Number(id));
   const credits = creditsRes?.data;
 
-  const { data: reviewsRes } = useMovieReviews(Number(id));
-  const reviews = reviewsRes?.data?.results || [];
+  const { data: similarData } = useMovieSimilar(Number(id));
 
   const director = credits?.crew?.find((person) => person.job === "Director")?.name || "Не указан";
 
@@ -48,7 +48,8 @@ export const DetailMoviePage = () => {
     setIsOpen(true);
   };
 
-  console.log(reviews);
+  console.log(similarData?.data.results);
+
   return (
     <>
       <section className="relative w-full h-175 -mt-26.75 flex items-end bg-dark text-white">
@@ -121,7 +122,7 @@ export const DetailMoviePage = () => {
                 {movie?.overview || "Описание отсутствует."}
               </p>
 
-              <MovieReviewsList list={reviews} />
+              <MovieReviewsList />
             </div>
 
             <div className="w-full lg:w-114.5 lg:ml-[9%] space-y-3 text-base">
