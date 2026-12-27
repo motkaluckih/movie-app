@@ -1,5 +1,5 @@
 import { useMovieCredits, useMovieDetails, useMovieSimilar } from "@/shared/api";
-import { IconFilePlus, IconHeart } from "@/shared/ui";
+import { IconFilePlus, IconHeart, Spinner } from "@/shared/ui";
 import { useParams } from "react-router";
 import placeholderMovie from "@/shared/ui/assets/placeholder-movie.webp";
 import { useState } from "react";
@@ -12,13 +12,13 @@ export const DetailMoviePage = () => {
 
   const { id } = useParams();
 
-  const { data } = useMovieDetails(Number(id));
+  const { data, isLoading: isMovieLoading } = useMovieDetails(Number(id));
   const movie = data?.data;
 
-  const { data: creditsRes } = useMovieCredits(Number(id));
+  const { data: creditsRes, isLoading: isCreditsLoading } = useMovieCredits(Number(id));
   const credits = creditsRes?.data;
 
-  const { data: similarData } = useMovieSimilar(Number(id));
+  const { data: similarData, isLoading: isSimilarLoading } = useMovieSimilar(Number(id));
 
   const director = credits?.crew?.find((person) => person.job === "Director")?.name || "Не указан";
 
@@ -48,10 +48,12 @@ export const DetailMoviePage = () => {
     setIsOpen(true);
   };
 
+  const isAllLoading = isMovieLoading || isCreditsLoading || isSimilarLoading;
   console.log(similarData?.data.results);
 
   return (
     <>
+      {isAllLoading && <Spinner />}
       <section className="relative w-full h-175 -mt-26.75 flex items-end bg-dark text-white">
         <img
           src={backdropUrl}

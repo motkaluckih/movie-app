@@ -2,14 +2,16 @@ import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { IconArray } from "@/shared/ui";
-import { useMoviePopularList } from "@/shared/api";
+import { MoviePopularList200ResultsItem } from "@/shared/api";
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "UTC" });
 
-export const HeroSlider = () => {
-  const { data } = useMoviePopularList();
+interface HeroSliderProps {
+  data?: MoviePopularList200ResultsItem[];
+}
 
+export const HeroSlider = ({ data }: HeroSliderProps) => {
   return (
     <section className="w-full py-8 md:py-22 overflow-hidden text-white">
       <div className="max-w-350 mx-auto  px-3 xl:px-4 2xl:px-0 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
@@ -32,7 +34,7 @@ export const HeroSlider = () => {
         </div>
 
         <div className="relative w-full lg:flex-1 lg:max-w-199 min-w-0">
-          {data?.data?.results && (
+          {data && (
             <>
               <button
                 type="button"
@@ -54,7 +56,7 @@ export const HeroSlider = () => {
                 }}
                 className="w-full"
               >
-                {data.data.results.map((item) => (
+                {data.map((item) => (
                   <SwiperSlide
                     key={item.id}
                     className="z-10 [&.swiper-slide-active]:z-30 [&.swiper-slide-next]:z-20
