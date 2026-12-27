@@ -168,6 +168,13 @@ export const DetailMoviePage = () => {
       </section>
 
       {isOpen && <WatchTrailer isOpen={isOpen} setIsOpen={setIsOpen} id={Number(id)} />}
+
+      <SliderMove
+        data={similarData?.data.results}
+        itemId={Number(id)}
+        title={`Если вам понравился «${movie?.title}»`}
+        titleClassName={"text-4xl font-bold mb-15"}
+      />
     </>
   );
 };

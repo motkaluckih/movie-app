@@ -10,7 +10,7 @@ type MovieItemProps = {
 
 export const MovieItem = ({ item }: MovieItemProps) => {
   const isMovie = Boolean(item.title || item.release_date);
-  // console.log(item)
+
   return (
     <Link to={`/movie/${item.id}`} className="w-full">
       <div className="relative aspect-335/225 rounded-lg overflow-hidden border border-white/20 transition-colors group-hover:border-white">
