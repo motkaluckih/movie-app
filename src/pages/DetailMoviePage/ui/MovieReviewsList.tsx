@@ -6,24 +6,30 @@ import { useParams } from "react-router";
 export const MovieReviewsList = () => {
   const { id } = useParams();
 
-  const { data: listReviews = [], fetchNextPage } = useInfiniteQuery({
+  const { data: listReviews = { results: [], total: 0 }, fetchNextPage } = useInfiniteQuery({
     queryKey: [`movie/${id}/reviews`],
     initialPageParam: 0,
     staleTime: Infinity,
     queryFn: ({ pageParam }) =>
-      movieReviews(Number(id)).then((response) =>
-        (response.data?.results ?? []).slice(pageParam, pageParam + 2),
-      ),
+      movieReviews(Number(id)).then((response) => ({
+        item: (response.data?.results ?? []).slice(pageParam, pageParam + 2),
+        total: response.data?.total_results ?? 0,
+      })),
     getNextPageParam: (lastPage, allPages) => {
-      return lastPage.length === 2 ? allPages.length * 2 : undefined;
+      return lastPage.item.length === 2 ? allPages.length * 2 : undefined;
     },
-    select: (data) => data.pages.flat(),
+    select: (data) => ({
+      results: data.pages.flatMap((page) => page.item),
+      total: data.pages[0]?.total ?? 0,
+    }),
     enabled: Boolean(id),
   });
 
   const handleClick = () => {
     fetchNextPage();
   };
+
+  const hasMoreReviews = listReviews.results.length < listReviews.total;
 
   return (
     <div>
@@ -36,18 +42,20 @@ export const MovieReviewsList = () => {
       </div>
 
       <ul className="space-y-10 mb-9">
-        {listReviews.map((item) => (
+        {listReviews.results.map((item) => (
           <MovieReview key={item.id} reviews={item} />
         ))}
       </ul>
 
-      <button
-        type="button"
-        className="px-6 py-4 text-white text-base font-semibold rounded-lg transition-colors border border-white"
-        onClick={handleClick}
-      >
-        Посмотреть всё
-      </button>
+      {hasMoreReviews && (
+        <button
+          type="button"
+          className="px-6 py-4 text-white text-base font-semibold rounded-lg transition-colors border border-white"
+          onClick={handleClick}
+        >
+          Посмотреть всё
+        </button>
+      )}
     </div>
   );
 };
