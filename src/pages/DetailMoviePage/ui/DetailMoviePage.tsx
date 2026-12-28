@@ -1,4 +1,10 @@
-import { useMovieCredits, useMovieDetails, useMovieSimilar } from "@/shared/api";
+import {
+  AccountAddFavoriteBody,
+  useAccountAddFavorite,
+  useMovieCredits,
+  useMovieDetails,
+  useMovieSimilar,
+} from "@/shared/api";
 import { IconFilePlus, IconHeart, Spinner } from "@/shared/ui";
 import { useParams } from "react-router";
 import placeholderMovie from "@/shared/ui/assets/placeholder-movie.webp";
@@ -6,6 +12,7 @@ import { useState } from "react";
 import { WatchTrailer } from "@/features/WatchTrailer";
 import { MovieReviewsList } from "./MovieReviewsList";
 import { SliderMove } from "@/widgets/SliderMove";
+const accountId = import.meta.env.VITE_TMDB_ACCOUNT_ID;
 
 export const DetailMoviePage = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -49,7 +56,19 @@ export const DetailMoviePage = () => {
   };
 
   const isAllLoading = isMovieLoading || isCreditsLoading || isSimilarLoading;
-  console.log(similarData?.data.results);
+
+  const { mutate: addFavorite } = useAccountAddFavorite();
+
+  const handleAddFavorite = () => {
+    addFavorite({
+      accountId: Number(accountId),
+      data: {
+        media_type: "movie",
+        media_id: Number(id),
+        favorite: true,
+      } as unknown as AccountAddFavoriteBody,
+    });
+  };
 
   return (
     <>
@@ -107,6 +126,7 @@ export const DetailMoviePage = () => {
               type="button"
               aria-label="Добавить в избранное"
               className="flex items-center justify-center w-14 h-14 border border-white rounded-[10px] hover:bg-white/10 transition-colors"
+              onClick={handleAddFavorite}
             >
               <IconHeart />
             </button>
