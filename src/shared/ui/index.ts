@@ -1,4 +1,5 @@
 export { Logo } from "./Logo/Logo";
+export { Spinner } from "./Spinner/Spinner";
 export { IconArray } from "./icons/IconArray";
 export { IconBell } from "./icons/IconBell";
 export { IconFacebook } from "./icons/IconFacebook";
@@ -8,3 +9,8 @@ export { IconPhone } from "./icons/IconPhone";
 export { IconSearch } from "./icons/IconSearch";
 export { IconUser } from "./icons/IconUser";
 export { IconVk } from "./icons/IconVk";
+export { IconFilePlus } from "./icons/IconFilePlus";
+export { IconHeart } from "./icons/IconHeart";
+export { IconMessage } from "./icons/IconMessage";
+export { IconThumbsUp } from "./icons/IconThumbsUp";
+export { IconThumbsDown } from "./icons/IconThumbsDown";

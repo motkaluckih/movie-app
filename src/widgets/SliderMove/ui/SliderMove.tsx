@@ -3,31 +3,29 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 import { MovieItem } from "@/entities/MovieItem";
 import { IconArray } from "@/shared/ui";
-import { DiscoverMovie200, GenreMovieList200GenresItem } from "@/shared/api";
-
-type GenreWithMovies = GenreMovieList200GenresItem & {
-  movies: DiscoverMovie200;
-};
+import { DiscoverMovie200ResultsItem } from "@/shared/api";
 
 type SliderMoveProps = {
-  data: GenreWithMovies;
+  data?: DiscoverMovie200ResultsItem[];
   itemId?: number;
   title?: string;
+  titleClassName: string;
 };
 
-export const SliderMove = ({ data, itemId, title }: SliderMoveProps) => {
+export const SliderMove = ({ data, itemId, title, titleClassName }: SliderMoveProps) => {
   const prevClass = `slider-prev-${itemId}`;
   const nextClass = `slider-next-${itemId}`;
-  console.log(data.movies.results);
+
   return (
     <section className="w-full py-8 md:py-10 overflow-hidden text-white">
       <div className="max-w-350 mx-auto px-3 xl:px-4 2xl:px-0">
         {title && (
-          <h2 className="text-xl font-bold text-white text-center md:text-left mb-5">{title}</h2>
+          <h2 className={`${titleClassName} text-white text-center md:text-left`}>{title}</h2>
         )}
-        {data.movies.results && (
+
+        {data && (
           <div className="relative w-full">
-            {data.movies.results.length > 4 && (
+            {data.length > 4 && (
               <button
                 type="button"
                 aria-label="Предыдущий слайд"
@@ -40,7 +38,7 @@ export const SliderMove = ({ data, itemId, title }: SliderMoveProps) => {
             <Swiper
               modules={[Navigation]}
               navigation={
-                data.movies.results.length > 4
+                data.length > 4
                   ? {
                       prevEl: `.${prevClass}`,
                       nextEl: `.${nextClass}`,
@@ -56,7 +54,7 @@ export const SliderMove = ({ data, itemId, title }: SliderMoveProps) => {
               }}
               className="w-full"
             >
-              {data.movies.results.map((item) => {
+              {data.map((item) => {
                 return (
                   <SwiperSlide key={item.id} className="group">
                     <MovieItem item={item} />
@@ -65,7 +63,7 @@ export const SliderMove = ({ data, itemId, title }: SliderMoveProps) => {
               })}
             </Swiper>
 
-            {data.movies.results.length > 4 && (
+            {data.length > 4 && (
               <button
                 type="button"
                 aria-label="Следующий слайд"

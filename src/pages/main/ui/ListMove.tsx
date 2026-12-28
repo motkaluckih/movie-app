@@ -43,10 +43,18 @@ export const ListMove = () => {
     fetchNextPage();
   };
 
+  console.log(genres);
+
   return (
     <>
       {genres.map((el) => (
-        <SliderMove key={el.id} data={el} itemId={el.id} title={el.name} />
+        <SliderMove
+          key={el.id}
+          data={el.movies.results}
+          itemId={el.id}
+          title={el.name}
+          titleClassName={"text-xl font-bold mb-5"}
+        />
       ))}
 
       <div className="max-w-350 mx-auto px-3 xl:px-4 2xl:px-0 flex flex-col lg:flex-row items-center justify-start gap-10 lg:gap-12 pb-5 xl:pb-15">
